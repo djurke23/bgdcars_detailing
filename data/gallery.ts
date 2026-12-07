@@ -1,0 +1,69 @@
+import type { ImageAsset, Localized } from "./types";
+
+export type GalleryCategory = "polishing" | "ceramic" | "interior" | "wheels" | "headlights" | "ppf";
+
+export const galleryCategories: { id: GalleryCategory; label: Localized }[] = [
+  { id: "polishing", label: { sr: "Poliranje", en: "Polishing" } },
+  { id: "ceramic", label: { sr: "Keramika", en: "Ceramic" } },
+  { id: "interior", label: { sr: "Enterijer", en: "Interior" } },
+  { id: "wheels", label: { sr: "Felne i čeljusti", en: "Wheels & calipers" } },
+  { id: "headlights", label: { sr: "Farovi", en: "Headlights" } },
+  { id: "ppf", label: { sr: "PPF", en: "PPF" } },
+];
+
+export type GalleryItem = ImageAsset & { category: GalleryCategory };
+
+const catLabel: Record<GalleryCategory, Localized> = Object.fromEntries(
+  galleryCategories.map((c) => [c.id, c.label]),
+) as Record<GalleryCategory, Localized>;
+
+/**
+ * Slike su u /public/gallery. Da dodate novu: ubacite fajl i dodajte red ispod
+ * (width/height = stvarne dimenzije slike, zbog masonry rasporeda).
+ * Prvih 6 slika se prikazuje u Instagram sekciji na početnoj.
+ */
+const raw: [file: string, category: GalleryCategory, w: number, h: number, alt: Localized][] = [
+  ["g-01.jpg", "ceramic", 827, 1024, { sr: "Škoda Octavia vRS u BGD Cars Detailing studiju", en: "Škoda Octavia vRS in the BGD Cars Detailing studio" }],
+  ["g-02.jpg", "polishing", 768, 1024, { sr: "Plavi VW Golf 5 GTI pod rasvetom studija", en: "Blue VW Golf 5 GTI under studio lighting" }],
+  ["g-03.jpg", "interior", 768, 1024, { sr: "Kokpit i enterijer VW Golf 5 GTI", en: "VW Golf 5 GTI cockpit and interior" }],
+  ["g-04.jpg", "polishing", 827, 1024, { sr: "Odsjaj u crnom laku posle poliranja", en: "Mirror reflection in black paint after polishing" }],
+  ["g-05.jpg", "wheels", 827, 1024, { sr: "Zaštita felni, kočionih čeljusti i laka", en: "Wheel, brake caliper and paint protection" }],
+  ["g-06.jpg", "interior", 768, 1024, { sr: "Dubinski oprana GTI karirana sedišta", en: "Deep-cleaned GTI plaid sports seats" }],
+  ["g-07.jpg", "ppf", 827, 1024, { sr: "Prednji kraj Škoda Octavia vRS u studiju", en: "Škoda Octavia vRS front end in the studio" }],
+  ["g-08.jpg", "ceramic", 827, 1024, { sr: "Dubok sjaj crne haube i krila", en: "Deep gloss on black bonnet and fender" }],
+  ["g-09.jpg", "interior", 768, 1024, { sr: "Očišćena kontrolna tabla i menjač", en: "Detailed dashboard and gear shifter" }],
+  ["g-10.jpg", "ceramic", 827, 1024, { sr: "Zadnji kraj crne Octavie vRS sa keramikom", en: "Ceramic-coated black Octavia vRS rear quarter" }],
+  ["g-11.jpg", "interior", 768, 1024, { sr: "Volan, pedale i patosnice posle detailinga", en: "Steering wheel, pedals and mats after detailing" }],
+  ["g-12.jpg", "wheels", 953, 1024, { sr: "Rial felna i crvena kočiona čeljust u studiju", en: "Rial alloy wheel and red brake caliper in the studio" }],
+  ["g-13.jpg", "wheels", 953, 1024, { sr: "Sveže ofarbana crvena kočiona čeljust", en: "Freshly painted glossy red brake caliper" }],
+  ["g-14.jpg", "wheels", 953, 1024, { sr: "Detalj prednje kočione čeljusti", en: "Front brake caliper finish detail" }],
+  ["g-15.jpg", "wheels", 953, 1024, { sr: "Zadnja kočiona čeljust i očišćen luk točka", en: "Rear brake caliper and cleaned wheel arch" }],
+  ["g-16.jpg", "wheels", 953, 1024, { sr: "Felna posle čišćenja i zaštite", en: "Wheel after cleaning and caliper detailing" }],
+  ["g-17.jpg", "wheels", 953, 1024, { sr: "Sjaj crvene kočione čeljusti izbliza", en: "Glossy red brake caliper close-up" }],
+  ["g-18.jpg", "ceramic", 768, 1024, { sr: "Cupra Formentor VZ prednja maska i keramički sjaj", en: "Cupra Formentor VZ front grille and ceramic gloss" }],
+  ["g-19.jpg", "ceramic", 768, 1024, { sr: "Cupra Formentor VZ — odsjaj heksagonalnih svetala", en: "Cupra Formentor VZ — hexagonal light reflection" }],
+  ["g-20.jpg", "polishing", 768, 1024, { sr: "Cupra Formentor VZ u studiju posle poliranja", en: "Cupra Formentor VZ in the studio after polishing" }],
+  ["g-21.jpg", "ppf", 768, 1024, { sr: "Cupra Formentor VZ bočni profil i zaštita laka", en: "Cupra Formentor VZ side profile and paint protection" }],
+  ["g-22.jpg", "polishing", 768, 1024, { sr: "Cupra Formentor VZ zadnji kraj u studiju", en: "Cupra Formentor VZ rear view in the studio" }],
+  ["g-23.jpg", "ppf", 768, 1024, { sr: "Cupra Formentor VZ i Opel Corsa OPC ispred studija", en: "Cupra Formentor VZ and Opel Corsa OPC outside the studio" }],
+  ["g-24.jpg", "interior", 1024, 1024, { sr: "BMW zadnja kožna sedišta posle nege kože", en: "BMW rear leather seats after leather conditioning" }],
+  ["g-25.jpg", "interior", 1024, 1024, { sr: "Mat finiš crne kože sa crvenim šavom", en: "Matte black leather finish with red piping" }],
+  ["g-26.jpg", "polishing", 1024, 1024, { sr: "Retrovizor i BGD Cars Detailing logo u studiju", en: "Wing mirror and BGD Cars Detailing wall sign in studio" }],
+  ["g-27.jpg", "interior", 1024, 1023, { sr: "BMW kokpit i centralna konzola posle detailinga", en: "BMW cockpit and center console after detailing" }],
+  ["g-28.jpg", "interior", 1024, 1023, { sr: "Očišćen tapacirung vrata i ambijentalno svetlo", en: "Detailed leather door card and ambient lighting" }],
+  ["g-29.jpg", "interior", 1024, 1024, { sr: "BMW volan, instrument tabla i menjač", en: "BMW steering wheel, cluster and gear selector" }],
+  ["g-30.jpg", "interior", 1024, 1024, { sr: "Dubinski očišćena i zaštićena kožna klupa", en: "Deep-cleaned and conditioned leather seat cushion" }],
+  ["g-31.jpg", "interior", 1024, 1024, { sr: "Detailing ventilacije i kokpita", en: "Air vent and cockpit detailing" }],
+  ["g-32.jpg", "polishing", 1024, 682, { sr: "Žuti Porsche Boxster ispred BGD Cars Detailing studija", en: "Yellow Porsche Boxster outside BGD Cars Detailing studio" }],
+  ["g-33.jpg", "ceramic", 1024, 1024, { sr: "Crni Porsche Cayenne posle detailinga i zaštite", en: "Black Porsche Cayenne after detailing and coating" }],
+  ["g-34.jpg", "wheels", 1024, 1024, { sr: "Očišćena Porsche felna i crvena kočiona čeljust", en: "Cleaned Porsche wheel and red brake caliper" }],
+  ["g-35.jpg", "interior", 1024, 1024, { sr: "Porsche Cayenne kožna sedišta posle dubinskog pranja", en: "Porsche Cayenne leather seats after deep cleaning" }],
+];
+
+export const gallery: GalleryItem[] = raw.map(([file, category, width, height, alt]) => ({
+  src: `/gallery/${file}`,
+  category,
+  width,
+  height,
+  alt: { sr: `${alt.sr} — ${catLabel[category].sr}`, en: `${alt.en} — ${catLabel[category].en}` },
+}));
