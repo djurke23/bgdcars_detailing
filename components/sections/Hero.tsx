@@ -27,7 +27,7 @@ export function Hero() {
           <source src={site.hero.video} type="video/mp4" />
         </video>
       ) : (
-        <Image src={site.hero.image} alt={t("imageAlt")} fill priority fetchPriority="high" sizes="100vw" quality={75} className="-z-20 object-cover object-[50%_58%]" />
+        <Image src={site.hero.image} alt={t("imageAlt")} fill priority fetchPriority="high" sizes="100vw" quality={75} className="animate-hero-zoom -z-20 object-cover object-[50%_58%]" />
       )}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/40 to-transparent" />

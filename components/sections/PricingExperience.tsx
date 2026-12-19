@@ -34,10 +34,18 @@ function SizeToggle({ size, onChange, label }: { size: VehicleSize; onChange: (s
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(s)}
             className={cn(
-              "h-12 rounded-full px-3 text-xs font-semibold tracking-[0.15em] uppercase transition-colors duration-300 sm:px-6 sm:text-sm",
-              active ? "bg-accent text-white shadow-[0_8px_30px_-8px_rgba(225,6,0,0.8)]" : "text-neutral-400 hover:text-white",
+              "relative isolate h-12 rounded-full px-3 text-xs font-semibold tracking-[0.15em] uppercase transition-colors duration-300 sm:px-6 sm:text-sm",
+              active ? "text-white" : "text-neutral-400 hover:text-white",
             )}
           >
+            {active && (
+              <m.span
+                layoutId="size-pill"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 rounded-full bg-accent shadow-[0_8px_30px_-8px_rgba(225,6,0,0.8)]"
+              />
+            )}
             <span className="sm:hidden">{l(sizeCategories[s].short, locale)}</span>
             <span className="hidden sm:inline">{l(sizeCategories[s].label, locale)}</span>
           </button>

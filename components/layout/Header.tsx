@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, m } from "framer-motion";
+import { AnimatePresence, m, useScroll, useSpring } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -19,6 +19,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const { scrollYProgress } = useScroll();
+  const progressX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -55,6 +57,11 @@ export function Header() {
           scrolled || open ? "border-b border-white/5 bg-ink/85 backdrop-blur-xl" : "border-b border-transparent bg-transparent",
         )}
       >
+        <m.div
+          aria-hidden="true"
+          style={{ scaleX: progressX }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent shadow-[0_0_10px_rgba(225,6,0,0.8)]"
+        />
         <div className="mx-auto flex h-18 max-w-[90rem] items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/" onClick={close} className="relative z-10 shrink-0">
             <Logo />
@@ -74,7 +81,14 @@ export function Header() {
                     )}
                   >
                     {t(`nav.${item.key}`)}
-                    {isActive(item.href) && <span aria-hidden="true" className="absolute inset-x-3 -bottom-0.5 h-px bg-accent" />}
+                    {isActive(item.href) && (
+                      <m.span
+                        layoutId="nav-underline"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        aria-hidden="true"
+                        className="absolute inset-x-3 -bottom-0.5 h-px bg-accent shadow-[0_0_8px_rgba(225,6,0,0.8)]"
+                      />
+                    )}
                   </Link>
                 </li>
               ))}
