@@ -89,6 +89,10 @@ const raw: [file: string, category: GalleryCategory, w: number, h: number, alt: 
   ["g-33.jpg", "ceramic", 1024, 1024, { sr: "Crni Porsche Cayenne posle detailinga i zaštite", en: "Black Porsche Cayenne after detailing and coating" }],
   ["g-34.jpg", "wheels", 1024, 1024, { sr: "Očišćena Porsche felna i crvena kočiona čeljust", en: "Cleaned Porsche wheel and red brake caliper" }],
   ["g-35.jpg", "interior", 1024, 1024, { sr: "Porsche Cayenne kožna sedišta posle dubinskog pranja", en: "Porsche Cayenne leather seats after deep cleaning" }],
+  ["g-36.jpg", "polishing", 886, 894, { sr: "BGD Cars Detailing tim i klijent sa sveže završenim crnim branikom", en: "BGD Cars Detailing team and client with freshly finished black bumper" }],
+  ["g-37.jpg", "wheels", 766, 962, { sr: "Sveže ofarbana plava kočiona čeljust na disku", en: "Freshly painted glossy blue brake caliper" }],
+  ["g-38.jpg", "wheels", 828, 1086, { sr: "Opel felna i ofarbana plava kočiona čeljust posle detailinga", en: "Opel alloy wheel and painted blue brake caliper after detailing" }],
+  ["g-39.jpg", "ceramic", 828, 1026, { sr: "Crni Audi sa BGD Cars nalepnicom u studiju", en: "Black Audi with BGD Cars sticker inside the studio" }],
 ];
 
 export const gallery: GalleryItem[] = raw.map(([file, category, width, height, alt]) => ({

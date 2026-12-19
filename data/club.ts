@@ -36,6 +36,13 @@ export const clubPhotos: { src: string; width: number; height: number; title: Lo
     title: { sr: "Street Approved duks", en: "Street Approved hoodie" },
     alt: { sr: "BGD Cars Street Approved kolekcija dukserica", en: "BGD Cars Street Approved hoodie collection" },
   },
+  {
+    src: "/images/club/audi-sticker.jpg",
+    width: 828,
+    height: 1026,
+    title: { sr: "BGD Cars nalepnica na autu", en: "BGD Cars sticker on client car" },
+    alt: { sr: "Crni Audi sa zalepljenom BGD Cars nalepnicom u studiju", en: "Black Audi with BGD Cars sticker inside the studio" },
+  },
 ];
 
 /** Linkovi zajednice. TODO: dodati poseban Instagram profil kluba ako postoji. */
