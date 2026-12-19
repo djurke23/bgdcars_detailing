@@ -109,6 +109,15 @@ const raw: [file: string, category: GalleryCategory, w: number, h: number, alt: 
   ["g-53.jpg", "headlights", 688, 984, { sr: "Detalj uklanjanja ispucalog laka sa fara pre i posle", en: "Close-up of peeling headlight clear coat removed" }],
   ["g-54.jpg", "headlights", 688, 984, { sr: "VW Golf 6 GTI far pre i posle polimerizacije u studiju", en: "VW Golf 6 GTI headlight before and after restoration in studio" }],
   ["g-55.jpg", "headlights", 688, 984, { sr: "Audi far pre i posle poliranja i polimerizacije", en: "Audi headlight before and after polishing and restoration" }],
+  ["g-56.jpg", "wheels", 688, 984, { sr: "Kočiona čeljust pre i posle farbanja u crvenu boju", en: "Brake caliper before and after glossy red painting" }],
+  ["g-57.jpg", "wheels", 688, 984, { sr: "BMW kočiona čeljust i felna pre i posle detailinga i farbanja", en: "BMW brake caliper and M wheel before and after painting" }],
+  ["g-58.jpg", "polishing", 688, 984, { sr: "Uklanjanje ogrebotine sa prednjeg branika pre i posle", en: "Front bumper scuff removal before and after polishing" }],
+  ["g-59.jpg", "interior", 688, 984, { sr: "Gepek pre i posle dubinskog pranja i usisavanja", en: "Trunk before and after deep vacuuming and cleaning" }],
+  ["g-60.jpg", "interior", 688, 984, { sr: "Instrument tabla i volan pre i posle detaljnog čišćenja", en: "Digital cockpit and steering column before and after detailing" }],
+  ["g-61.jpg", "interior", 688, 984, { sr: "Suvozačevo sedište pre i posle dubinskog pranja", en: "Passenger cloth seat before and after deep cleaning" }],
+  ["g-62.jpg", "interior", 688, 984, { sr: "Vozačevo sedište pre i posle dubinskog pranja", en: "Driver cloth seat before and after deep cleaning" }],
+  ["g-63.jpg", "interior", 688, 984, { sr: "Centralna konzola, menjač i patosnice pre i posle detailinga", en: "Center console, shifter and floor mats before and after detailing" }],
+  ["g-64.jpg", "interior", 688, 984, { sr: "Prtljažnik terenca pre i posle kompletnog dubinskog pranja", en: "SUV cargo area before and after full deep restoration" }],
 ];
 
 export const gallery: GalleryItem[] = raw.map(([file, category, width, height, alt]) => ({
