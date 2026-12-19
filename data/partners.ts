@@ -14,4 +14,6 @@ export const partners: Partner[] = [
   { name: "ProfiPrint", url: "https://profiprint011.com", logo: "/partners/profiprint.png" },
   { name: "Ghost Sim Racing", url: "https://www.instagram.com/ghost.simracing/", logo: "/partners/ghost-sim-racing.jpg" },
   { name: "Coding Garage", url: "https://coding-garage.rs", logo: "/partners/coding-garage.png" },
+  { name: "BGDCARS Ads", url: "https://www.instagram.com/bgdcarsads/" },
+  { name: "carFlo", url: "https://carflo.app" },
 ];

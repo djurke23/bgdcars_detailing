@@ -123,7 +123,7 @@ export async function Footer() {
 
       <Container className="border-t border-line py-10">
         <h2 className="mb-6 text-center font-sans text-xs font-semibold tracking-[0.25em] text-neutral-400 uppercase">{t("footer.partnersTitle")}</h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
           {partners.map((p) => (
             <li key={p.name}>
               <a
