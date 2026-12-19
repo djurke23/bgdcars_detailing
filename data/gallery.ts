@@ -126,6 +126,8 @@ const raw: [file: string, category: GalleryCategory, w: number, h: number, alt: 
   ["g-70.jpg", "interior", 688, 784, { sr: "Mercedes AMG karbon volan posle detailinga u studiju", en: "Mercedes AMG carbon steering wheel after studio detailing" }],
   ["g-71.jpg", "interior", 688, 984, { sr: "Mercedes AMG enterijer, koža i tepisi posle dubinskog pranja", en: "Mercedes AMG interior, leather and carpets after deep cleaning" }],
   ["g-72.jpg", "polishing", 900, 1600, { sr: "Beli VW Golf 8 GTI zadnji kraj pre i posle detailinga", en: "White VW Golf 8 GTI rear before and after detailing" }],
+  ["g-73.jpg", "wheels", 900, 1600, { sr: "Kočiona čeljust i disk pre i posle farbanja u plavu boju", en: "Brake caliper and rotor before and after glossy blue painting" }],
+  ["g-74.jpg", "interior", 900, 1600, { sr: "Fiat 500 svetlo sedište 50/50 pre i posle dubinskog pranja", en: "Fiat 500 cream seat 50/50 before and after deep cleaning" }],
 ];
 
 export const gallery: GalleryItem[] = raw.map(([file, category, width, height, alt]) => ({
