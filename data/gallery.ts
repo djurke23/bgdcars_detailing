@@ -101,6 +101,14 @@ const raw: [file: string, category: GalleryCategory, w: number, h: number, alt: 
   ["g-45.jpg", "ppf", 688, 980, { sr: "Mat crni Mercedes GLE Coupe pre i posle detailinga", en: "Matte black Mercedes GLE Coupe before and after detailing" }],
   ["g-46.jpg", "ppf", 688, 980, { sr: "Mat crni Mercedes GLE Coupe prednja maska posle tretmana", en: "Matte black Mercedes GLE Coupe front grille after detailing" }],
   ["g-47.jpg", "ceramic", 688, 980, { sr: "Tamnoplavi BMW serije 3 G20 posle poliranja i zaštite", en: "Dark blue BMW 3 Series G20 after polishing and coating" }],
+  ["g-48.jpg", "headlights", 688, 802, { sr: "Far posle polimerizacije — kristalno čist rezultat", en: "Headlight after vapor restoration — crystal clear finish" }],
+  ["g-49.jpg", "headlights", 688, 978, { sr: "Polimerizacija farova pre i posle — odsjaj heksagonalnih lampi", en: "Headlight restoration before and after — hexagonal light reflection" }],
+  ["g-50.jpg", "headlights", 688, 978, { sr: "Poliranje i zaštita tamnog fara pre i posle", en: "Dark headlight polishing and protection before and after" }],
+  ["g-51.jpg", "headlights", 688, 978, { sr: "Uklanjanje žutila sa fara pre i posle u studiju", en: "Yellowed headlight restoration before and after in the studio" }],
+  ["g-52.jpg", "headlights", 688, 978, { sr: "Restauracija zamućenog fara pre i posle", en: "Cloudy headlight restoration before and after" }],
+  ["g-53.jpg", "headlights", 688, 984, { sr: "Detalj uklanjanja ispucalog laka sa fara pre i posle", en: "Close-up of peeling headlight clear coat removed" }],
+  ["g-54.jpg", "headlights", 688, 984, { sr: "VW Golf 6 GTI far pre i posle polimerizacije u studiju", en: "VW Golf 6 GTI headlight before and after restoration in studio" }],
+  ["g-55.jpg", "headlights", 688, 984, { sr: "Audi far pre i posle poliranja i polimerizacije", en: "Audi headlight before and after polishing and restoration" }],
 ];
 
 export const gallery: GalleryItem[] = raw.map(([file, category, width, height, alt]) => ({
