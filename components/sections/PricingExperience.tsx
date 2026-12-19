@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowRight, Calculator, Check, Info, RotateCcw } from "lucide-react";
+import { ArrowRight, Calculator, Check, Info, MessageCircle, RotateCcw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { buttonClasses } from "@/components/ui/button-styles";
 import { allPriceItems, priceFor, priceGroups, sizeCategories, type Price } from "@/data/pricing";
+import { whatsappLink } from "@/data/site";
 import { l, VEHICLE_SIZES, type VehicleSize } from "@/data/types";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -84,13 +85,24 @@ export function PricingExperience() {
     });
   };
 
-  const { total, hasFrom } = useMemo(() => {
+  const { total, hasFrom, selectedLabels } = useMemo(() => {
     const items = allPriceItems.filter((i) => selected.includes(i.id));
     return {
       total: items.reduce((sum, i) => sum + priceFor(i.price, size), 0),
       hasFrom: items.some((i) => i.price.type === "from"),
+      selectedLabels: items.map((i) => l(i.name, locale)),
     };
-  }, [selected, size]);
+  }, [selected, size, locale]);
+
+  const whatsappQuoteText = useMemo(() => {
+    if (selectedLabels.length === 0) return "";
+    const sizeText = l(sizeCategories[size].label, locale);
+    const totalText = `${hasFrom ? `${t("fromPrefix")} ` : ""}€${total}`;
+    if (locale === "sr") {
+      return `Zdravo, zanima me ponuda za detailing.\nVozilo: ${sizeText}\nUsluge: ${selectedLabels.join(", ")}\nOkvirna cena: ${totalText}`;
+    }
+    return `Hi, I'd like a detailing quote.\nVehicle: ${sizeText}\nServices: ${selectedLabels.join(", ")}\nEstimated total: ${totalText}`;
+  }, [selectedLabels, size, locale, hasFrom, t, total]);
 
   return (
     <>
@@ -240,6 +252,17 @@ export function PricingExperience() {
                 {t("bookCombo")}
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
+              {selected.length > 0 && (
+                <a
+                  href={whatsappLink(whatsappQuoteText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClasses("ghost", "lg", "mt-3 w-full")}
+                >
+                  <MessageCircle aria-hidden="true" className="size-4" />
+                  {locale === "sr" ? "Pošalji na WhatsApp" : "Send on WhatsApp"}
+                </a>
+              )}
               {selected.length > 0 && (
                 <button type="button" onClick={() => setSelected([])} className="mt-4 flex w-full items-center justify-center gap-2 text-sm text-neutral-400 hover:text-white">
                   <RotateCcw aria-hidden="true" className="size-3.5" />

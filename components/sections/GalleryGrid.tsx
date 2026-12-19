@@ -65,8 +65,17 @@ export function GalleryGrid({ items, categories }: Props) {
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
               />
-              <span aria-hidden="true" className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <span className="text-left text-sm text-white">{img.alt}</span>
+              <span aria-hidden="true" className="absolute inset-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="text-left">
+                  <span className="block text-sm font-medium text-white">{img.alt}</span>
+                  {(img.packageLabel || img.duration) && (
+                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-neutral-300">
+                      {img.packageLabel && <span>{img.packageLabel}</span>}
+                      {img.packageLabel && img.duration && <span aria-hidden="true">·</span>}
+                      {img.duration && <span>{img.duration}</span>}
+                    </span>
+                  )}
+                </span>
                 <Expand className="size-5 shrink-0 text-white" />
               </span>
             </button>

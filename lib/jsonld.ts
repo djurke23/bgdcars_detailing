@@ -47,7 +47,17 @@ export function businessJsonLd(locale: Locale) {
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
     hasMap: site.mapsUrl,
-    areaServed: { "@type": "City", name: locale === "en" ? "Belgrade" : "Beograd" },
+    areaServed: [
+      { "@type": "City", name: locale === "en" ? "Belgrade" : "Beograd" },
+      { "@type": "AdministrativeArea", name: locale === "en" ? "Čukarica" : "Čukarica" },
+      { "@type": "Place", name: locale === "en" ? "Železnik" : "Železnik" },
+      { "@type": "Place", name: locale === "en" ? "Banovo brdo" : "Banovo brdo" },
+      { "@type": "Place", name: locale === "en" ? "Vidikovac" : "Vidikovac" },
+      { "@type": "AdministrativeArea", name: locale === "en" ? "New Belgrade" : "Novi Beograd" },
+      { "@type": "AdministrativeArea", name: locale === "en" ? "Zemun" : "Zemun" },
+      { "@type": "AdministrativeArea", name: locale === "en" ? "Savski venac" : "Savski venac" },
+      { "@type": "AdministrativeArea", name: locale === "en" ? "Voždovac" : "Voždovac" },
+    ],
     openingHoursSpecification: [
       { "@type": "OpeningHoursSpecification", dayOfWeek: site.hours.days, opens: site.hours.opens, closes: site.hours.closes },
     ],

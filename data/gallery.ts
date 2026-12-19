@@ -11,7 +11,38 @@ export const galleryCategories: { id: GalleryCategory; label: Localized }[] = [
   { id: "ppf", label: { sr: "PPF", en: "PPF" } },
 ];
 
-export type GalleryItem = ImageAsset & { category: GalleryCategory };
+export type GalleryItem = ImageAsset & {
+  category: GalleryCategory;
+  duration?: Localized;
+  packageLabel?: Localized;
+};
+
+const categoryDefaults: Record<GalleryCategory, { duration: Localized; packageLabel: Localized }> = {
+  polishing: {
+    duration: { sr: "1–3 dana", en: "1–3 days" },
+    packageLabel: { sr: "Korekcija i poliranje laka", en: "Paint correction & polishing" },
+  },
+  ceramic: {
+    duration: { sr: "2–3 dana", en: "2–3 days" },
+    packageLabel: { sr: "Poliranje + keramička zaštita", en: "Polish + ceramic coating" },
+  },
+  interior: {
+    duration: { sr: "1 dan", en: "1 day" },
+    packageLabel: { sr: "Dubinsko pranje i nega enterijera", en: "Deep interior detailing & care" },
+  },
+  wheels: {
+    duration: { sr: "1 dan", en: "1 day" },
+    packageLabel: { sr: "Detailing felni i čeljusti", en: "Wheel & caliper detailing" },
+  },
+  headlights: {
+    duration: { sr: "2–3 sata", en: "2–3 hours" },
+    packageLabel: { sr: "Poliranje i zaštita farova", en: "Headlight restoration & protection" },
+  },
+  ppf: {
+    duration: { sr: "2–5 dana", en: "2–5 days" },
+    packageLabel: { sr: "PPF zaštitna folija", en: "PPF paint protection film" },
+  },
+};
 
 const catLabel: Record<GalleryCategory, Localized> = Object.fromEntries(
   galleryCategories.map((c) => [c.id, c.label]),
@@ -66,4 +97,6 @@ export const gallery: GalleryItem[] = raw.map(([file, category, width, height, a
   width,
   height,
   alt: { sr: `${alt.sr} — ${catLabel[category].sr}`, en: `${alt.en} — ${catLabel[category].en}` },
+  duration: categoryDefaults[category].duration,
+  packageLabel: categoryDefaults[category].packageLabel,
 }));

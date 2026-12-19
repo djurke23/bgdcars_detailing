@@ -1,12 +1,24 @@
 "use client";
 
 import { AnimatePresence, m } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, Sparkles, X } from "lucide-react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
+import { buttonClasses } from "@/components/ui/button-styles";
+import { WhatsappIcon } from "@/components/ui/SocialIcons";
+import { whatsappLink } from "@/data/site";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 
-export type LightboxImage = { src: string; alt: string; width: number; height: number };
+export type LightboxImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  duration?: string;
+  packageLabel?: string;
+};
 
 type Props = {
   images: LightboxImage[];
@@ -18,6 +30,7 @@ type Props = {
 /** Lightbox sa strelicama, tastaturom (←/→/Esc) i swipe-om na telefonu. */
 export function Lightbox({ images, index, onClose, onIndex }: Props) {
   const t = useTranslations();
+  const locale = useLocale() as Locale;
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchX = useRef<number | null>(null);
   const open = index !== null && images[index] !== undefined;
@@ -102,7 +115,43 @@ export function Lightbox({ images, index, onClose, onIndex }: Props) {
             </button>
           </div>
 
-          <p className="px-5 py-5 text-center text-sm text-neutral-300">{img.alt}</p>
+          <div className="flex flex-col items-center gap-3 px-5 py-5 text-center">
+            <p className="text-sm text-neutral-200">{img.alt}</p>
+            {(img.packageLabel || img.duration) && (
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {img.packageLabel && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-neutral-200">
+                    <Sparkles aria-hidden="true" className="size-3.5 text-accent-text" />
+                    {img.packageLabel}
+                  </span>
+                )}
+                {img.duration && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-neutral-200">
+                    <Clock aria-hidden="true" className="size-3.5 text-accent-text" />
+                    {img.duration}
+                  </span>
+                )}
+              </div>
+            )}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <a
+                href={whatsappLink(
+                  locale === "sr"
+                    ? `Zdravo, zanima me sličan tretman kao na slici: ${img.packageLabel ? `${img.packageLabel} — ` : ""}${img.alt}`
+                    : `Hi, I'm interested in a similar treatment: ${img.packageLabel ? `${img.packageLabel} — ` : ""}${img.alt}`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses("primary", "sm", "bg-[#1fa855] hover:bg-[#25D366]")}
+              >
+                <WhatsappIcon size={15} />
+                {locale === "sr" ? "Zakaži sličan tretman" : "Book similar treatment"}
+              </a>
+              <Link href="/contact" onClick={onClose} className={buttonClasses("outline", "sm")}>
+                {locale === "sr" ? "Forma za zakazivanje" : "Booking form"}
+              </Link>
+            </div>
+          </div>
           <div className="flex justify-center gap-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:hidden">
             <button type="button" onClick={() => go(-1)} aria-label={t("common.previous")} className="grid size-12 place-items-center rounded-full border border-white/15 text-white">
               <ChevronLeft aria-hidden="true" className="size-5" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CtaBlock } from "@/components/sections/CtaBlock";
+import { GiftCardSection } from "@/components/sections/GiftCardSection";
 import { PricingExperience } from "@/components/sections/PricingExperience";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -26,6 +27,7 @@ export default async function PricingPage({ params }: Props) {
       <Section className="pt-0 sm:pt-0">
         <PricingExperience />
       </Section>
+      <GiftCardSection />
       <CtaBlock />
     </>
   );

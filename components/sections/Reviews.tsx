@@ -29,22 +29,33 @@ export function Reviews() {
     <Section aria-labelledby="reviews-title" className="overflow-hidden">
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
         <SectionHeading id="reviews-title" eyebrow={t("eyebrow")} title={t("title")} />
-        <a
-          href={site.googleReviewsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${t("googleCta")} ${tc("newTab")}`}
-          className="shine flex shrink-0 items-center gap-4 self-start rounded-2xl border border-line bg-ink-2 px-5 py-4 transition-colors hover:border-white/20 md:self-auto"
-        >
-          <GoogleG />
-          <span>
-            <span className="block text-sm font-semibold text-white">
-              {t("googleBadge", { count: site.rating.count ?? 18 })}
+        <div className="flex flex-col items-start gap-2.5 md:items-end">
+          <a
+            href={site.googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${t("googleCta")} ${tc("newTab")}`}
+            className="shine flex shrink-0 items-center gap-4 self-start rounded-2xl border border-line bg-ink-2 px-5 py-4 transition-colors hover:border-white/20 md:self-auto"
+          >
+            <GoogleG />
+            <span>
+              <span className="block text-sm font-semibold text-white">
+                {t("googleBadge", { count: site.rating.count ?? 18 })}
+              </span>
+              <Stars rating={5} label={t("ratingLabel", { rating: 5 })} size={14} />
             </span>
-            <Stars rating={5} label={t("ratingLabel", { rating: 5 })} size={14} />
-          </span>
-          <ArrowUpRight aria-hidden="true" className="size-4 text-neutral-400" />
-        </a>
+            <ArrowUpRight aria-hidden="true" className="size-4 text-neutral-400" />
+          </a>
+          <a
+            href={site.googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-1 text-xs font-medium text-neutral-400 transition-colors hover:text-white"
+          >
+            {locale === "sr" ? "Već si bio kod nas? Ostavi Google recenziju" : "Already visited us? Leave a Google review"}
+            <ArrowUpRight aria-hidden="true" className="size-3.5" />
+          </a>
+        </div>
       </div>
 
       <ReviewsCarousel prevLabel={t("prev")} nextLabel={t("next")}>

@@ -63,6 +63,47 @@ export function viberLink() {
   return `viber://chat?number=%2B${site.whatsapp}`;
 }
 
+export type ReelItem = {
+  id: string;
+  title: Localized;
+  poster: string;
+  /** Opciono: lokalna putanja do kratkog vertikalnog videa (npr. "/videos/reel-1.mp4"). */
+  video?: string | null;
+  url: string;
+  platform: "instagram" | "tiktok";
+};
+
+/**
+ * Kratki Reels / TikTok klipovi za sekciju na početnoj strani.
+ * Kad pripremite .mp4 snimke u /public/videos/, samo dodajte polje `video: "/videos/naziv.mp4"`.
+ */
+export const reels: ReelItem[] = [
+  {
+    id: "ceramic-gloss",
+    title: { sr: "Keramička zaštita i ogledalski sjaj", en: "Ceramic coating & mirror gloss" },
+    poster: "/gallery/g-01.jpg",
+    video: null,
+    url: site.social.instagram,
+    platform: "instagram",
+  },
+  {
+    id: "polish-transform",
+    title: { sr: "Transformacija laka posle poliranja", en: "Paint transformation after polishing" },
+    poster: "/gallery/g-04.jpg",
+    video: null,
+    url: site.social.tiktok,
+    platform: "tiktok",
+  },
+  {
+    id: "interior-deep",
+    title: { sr: "Dubinsko pranje i nega enterijera", en: "Deep interior cleaning & leather care" },
+    poster: "/gallery/g-25.jpg",
+    video: null,
+    url: site.social.instagram,
+    platform: "instagram",
+  },
+];
+
 /** Brojke na početnoj strani (animirani brojači). */
 export const stats: { value: number; suffix: string; label: Localized }[] = [
   { value: 500, suffix: "+", label: { sr: "Zadovoljnih klijenata", en: "Happy clients" } },

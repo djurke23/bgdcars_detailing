@@ -22,7 +22,15 @@ export default async function GalleryPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("gallery");
 
-  const items = gallery.map((g) => ({ src: g.src, width: g.width, height: g.height, category: g.category, alt: l(g.alt, locale) }));
+  const items = gallery.map((g) => ({
+    src: g.src,
+    width: g.width,
+    height: g.height,
+    category: g.category,
+    alt: l(g.alt, locale),
+    duration: g.duration ? l(g.duration, locale) : undefined,
+    packageLabel: g.packageLabel ? l(g.packageLabel, locale) : undefined,
+  }));
   const categories = galleryCategories
     .filter((c) => gallery.some((g) => g.category === c.id))
     .map((c) => ({ id: c.id, label: l(c.label, locale) }));
