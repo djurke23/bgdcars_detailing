@@ -79,18 +79,18 @@ export type ReelItem = {
  */
 export const reels: ReelItem[] = [
   {
-    id: "ceramic-gloss",
-    title: { sr: "Keramička zaštita i ogledalski sjaj", en: "Ceramic coating & mirror gloss" },
-    poster: "/gallery/g-01.jpg",
-    video: null,
+    id: "bmw-m5-f90",
+    title: { sr: "BMW M5 F90 — kompletan detailing i ogledalski sjaj", en: "BMW M5 F90 — full detailing & mirror gloss" },
+    poster: "/videos/bmw-m5-f90.jpg",
+    video: "/videos/bmw-m5-f90.mp4",
     url: site.social.instagram,
     platform: "instagram",
   },
   {
-    id: "polish-transform",
-    title: { sr: "Transformacija laka posle poliranja", en: "Paint transformation after polishing" },
-    poster: "/gallery/g-04.jpg",
-    video: null,
+    id: "bmw-540i",
+    title: { sr: "Od blata do zlata — BMW 540i", en: "Full transformation — BMW 540i" },
+    poster: "/videos/bmw-540i.jpg",
+    video: "/videos/bmw-540i.mp4",
     url: site.social.tiktok,
     platform: "tiktok",
   },
