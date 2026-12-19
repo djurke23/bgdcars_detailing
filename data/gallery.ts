@@ -118,6 +118,13 @@ const raw: [file: string, category: GalleryCategory, w: number, h: number, alt: 
   ["g-62.jpg", "interior", 688, 984, { sr: "Vozačevo sedište pre i posle dubinskog pranja", en: "Driver cloth seat before and after deep cleaning" }],
   ["g-63.jpg", "interior", 688, 984, { sr: "Centralna konzola, menjač i patosnice pre i posle detailinga", en: "Center console, shifter and floor mats before and after detailing" }],
   ["g-64.jpg", "interior", 688, 984, { sr: "Prtljažnik terenca pre i posle kompletnog dubinskog pranja", en: "SUV cargo area before and after full deep restoration" }],
+  ["g-65.jpg", "interior", 688, 984, { sr: "Mitsubishi Pajero vozačevo sedište i kokpit pre i posle dubinskog pranja", en: "Mitsubishi Pajero driver seat and cockpit before and after deep cleaning" }],
+  ["g-66.jpg", "interior", 688, 984, { sr: "Mitsubishi Pajero zadnja kožna klupa pre i posle dubinskog čišćenja", en: "Mitsubishi Pajero rear leather bench before and after deep cleaning" }],
+  ["g-67.jpg", "interior", 688, 984, { sr: "Mitsubishi Pajero suvozačev deo pre i posle kompletnog sređivanja", en: "Mitsubishi Pajero passenger side before and after full interior detail" }],
+  ["g-68.jpg", "interior", 688, 984, { sr: "Tapacirung vrata terenca pre i posle čišćenja u studiju", en: "SUV door panel before and after cleaning in the studio" }],
+  ["g-69.jpg", "interior", 688, 984, { sr: "Volvo gumena patosnica i prag pre i posle dubinskog pranja", en: "Volvo rubber floor mat and door sill before and after deep cleaning" }],
+  ["g-70.jpg", "interior", 688, 984, { sr: "Mercedes AMG karbon volan posle detailinga u studiju", en: "Mercedes AMG carbon steering wheel after studio detailing" }],
+  ["g-71.jpg", "interior", 688, 984, { sr: "Mercedes AMG enterijer, koža i tepisi posle dubinskog pranja", en: "Mercedes AMG interior, leather and carpets after deep cleaning" }],
 ];
 
 export const gallery: GalleryItem[] = raw.map(([file, category, width, height, alt]) => ({
