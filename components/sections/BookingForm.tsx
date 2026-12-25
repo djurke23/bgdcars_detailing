@@ -1,21 +1,21 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Camera, Check, CircleCheck, Info, LoaderCircle, Mail, MessageSquare, TriangleAlert } from "lucide-react";
+import { Camera, Check, CircleCheck, Info, LoaderCircle, Send, TriangleAlert } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
-import { InstagramIcon, ViberIcon, WhatsappIcon } from "@/components/ui/SocialIcons";
+import { ViberIcon, WhatsappIcon } from "@/components/ui/SocialIcons";
 import { buttonClasses } from "@/components/ui/button-styles";
 import { services } from "@/data/services";
-import { site, smsLink, viberLink, whatsappLink } from "@/data/site";
+import { viberLink, whatsappLink } from "@/data/site";
 import { l, VEHICLE_SIZES, type VehicleSize } from "@/data/types";
 import type { Locale } from "@/i18n/routing";
 import { bookingSchema, formatBookingMessage, fromCalculator, todayISO, type BookingInput } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
-type Channel = "whatsapp" | "viber" | "sms" | "instagram" | "email";
-type Status = "idle" | "sending" | "success" | "error" | "whatsapp" | "viber" | "sms" | "instagram";
+type Channel = "whatsapp" | "viber" | "email";
+type Status = "idle" | "sending" | "success" | "error" | "whatsapp" | "viber";
 
 const inputCls =
   "h-12 w-full rounded-xl border border-line bg-ink px-4 text-white transition-colors placeholder:text-neutral-500 hover:border-white/20 focus:border-accent focus:outline-none aria-[invalid=true]:border-accent";
@@ -43,7 +43,7 @@ export function BookingForm({ emailEnabled }: { emailEnabled: boolean }) {
   const locale = useLocale() as Locale;
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
-  const intent = useRef<Channel>("whatsapp");
+  const intent = useRef<Channel>(emailEnabled ? "email" : "whatsapp");
   const honeypot = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [prefilled, setPrefilled] = useState(false);
@@ -117,23 +117,10 @@ export function BookingForm({ emailEnabled }: { emailEnabled: boolean }) {
       return;
     }
 
-    if (intent.current === "sms") {
-      window.location.href = smsLink(msg);
-      setStatus("sms");
-      return;
-    }
-
     if (intent.current === "viber") {
       await copyMessage(msg);
       window.location.href = viberLink();
       setStatus("viber");
-      return;
-    }
-
-    if (intent.current === "instagram") {
-      await copyMessage(msg);
-      openExternal(site.social.instagramDm);
-      setStatus("instagram");
       return;
     }
 
@@ -183,9 +170,12 @@ export function BookingForm({ emailEnabled }: { emailEnabled: boolean }) {
         <Field id={id("phone")} label={t("phone")} error={err("phone")}>
           <input {...register("phone")} {...a11y("phone")} type="tel" inputMode="tel" autoComplete="tel" placeholder="+381 6x xxx xxxx" className={inputCls} />
         </Field>
-        <Field id={id("email")} label={t("email")} optional={t("optional")} error={err("email")}>
-          <input {...register("email")} {...a11y("email")} type="email" inputMode="email" autoComplete="email" className={inputCls} />
-        </Field>
+        {/* Email je potreban samo kada upit stiže mejlom — preko WhatsApp/Viber-a odgovaramo u istom razgovoru */}
+        {emailEnabled && (
+          <Field id={id("email")} label={t("email")} optional={t("optional")} error={err("email")}>
+            <input {...register("email")} {...a11y("email")} type="email" inputMode="email" autoComplete="email" className={inputCls} />
+          </Field>
+        )}
         <Field id={id("car")} label={t("car")} error={err("car")}>
           <input {...register("car")} {...a11y("car")} placeholder={t("carPlaceholder")} className={inputCls} />
         </Field>
@@ -244,99 +234,63 @@ export function BookingForm({ emailEnabled }: { emailEnabled: boolean }) {
         <textarea {...register("note")} {...a11y("note")} rows={4} placeholder={t("notePlaceholder")} className={cn(inputCls, "h-auto resize-y py-3")} />
       </Field>
 
-      <div className="rounded-2xl border border-dashed border-white/20 bg-ink-2/70 p-5">
-        <div className="flex items-start gap-3">
-          <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent-text">
-            <Camera className="size-5" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h3 className="font-sans text-sm font-semibold text-white">
-              {locale === "sr" ? "Brza foto-procena (preporučeno)" : "Quick photo estimate (recommended)"}
-            </h3>
-            <p className="mt-1 text-xs leading-relaxed text-neutral-400">
-              {locale === "sr"
-                ? "Za najtačniju cenu pošalji 2–3 slike auta direktno na WhatsApp ili Viber (po danu, izbliza ogrebotine ili zaprljan enterijer)."
-                : "For the most accurate quote, send 2–3 photos directly on WhatsApp or Viber (in daylight, close-ups of scratches or interior condition)."}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <a
-                href={whatsappLink(
-                  locale === "sr"
-                    ? "Zdravo, šaljem slike automobila za brzu procenu detailinga."
-                    : "Hi, I'm sending photos of my car for a quick detailing quote.",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClasses("outline", "sm", "border-[#25D366]/40 text-emerald-200 hover:border-[#25D366] hover:bg-[#25D366]/10")}
-              >
-                <WhatsappIcon size={15} />
-                {locale === "sr" ? "Pošalji slike na WhatsApp" : "Send photos on WhatsApp"}
+      <p className="flex items-start gap-3 text-sm leading-relaxed text-neutral-400">
+        <Camera aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent-text" />
+        <span>
+          {t.rich("photoHint", {
+            wa: (chunks) => (
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4">
+                {chunks}
               </a>
-              <a
-                href={viberLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClasses("outline", "sm", "border-[#7360f2]/40 text-indigo-200 hover:border-[#7360f2] hover:bg-[#7360f2]/10")}
-              >
-                <ViberIcon size={15} />
-                {locale === "sr" ? "Otvori Viber" : "Open Viber"}
+            ),
+            viber: (chunks) => (
+              <a href={viberLink()} className="text-white underline underline-offset-4">
+                {chunks}
               </a>
-            </div>
-          </div>
-        </div>
-      </div>
+            ),
+          })}
+        </span>
+      </p>
 
       <div className="grid gap-3 pt-2 sm:grid-cols-2">
-        <button
-          type="submit"
-          onClick={() => (intent.current = "whatsapp")}
-          className={buttonClasses("primary", "lg", "bg-[#1fa855] shadow-[0_10px_40px_-10px_rgba(37,211,102,0.5)] hover:bg-[#25D366]")}
-        >
-          <WhatsappIcon size={18} />
-          {t("sendWhatsapp")}
-        </button>
-        <button
-          type="submit"
-          onClick={() => (intent.current = "viber")}
-          className={buttonClasses("primary", "lg", "bg-[#7360f2] shadow-[0_10px_40px_-10px_rgba(115,96,242,0.5)] hover:bg-[#8270ff]")}
-        >
-          <ViberIcon size={18} />
-          {t("sendViber")}
-        </button>
-        <button type="submit" onClick={() => (intent.current = "sms")} className={buttonClasses("outline", "lg")}>
-          <MessageSquare aria-hidden="true" className="size-4" />
-          {t("sendSms")}
-        </button>
-        <button type="submit" onClick={() => (intent.current = "instagram")} className={buttonClasses("outline", "lg")}>
-          <InstagramIcon size={18} />
-          {t("sendInstagram")}
-        </button>
         {emailEnabled && (
           <button
             type="submit"
             onClick={() => (intent.current = "email")}
             disabled={status === "sending"}
-            className={buttonClasses("outline", "lg", "sm:col-span-2")}
+            className={buttonClasses("primary", "lg", "sm:col-span-2")}
           >
-            {status === "sending" ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <Mail aria-hidden="true" className="size-4" />}
+            {status === "sending" ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <Send aria-hidden="true" className="size-4" />}
             {status === "sending" ? t("sending") : t("sendEmail")}
           </button>
         )}
+        <button
+          type="submit"
+          onClick={() => (intent.current = "whatsapp")}
+          className={
+            emailEnabled
+              ? buttonClasses("outline", "lg")
+              : buttonClasses("primary", "lg", "bg-[#1fa855] shadow-[0_10px_40px_-10px_rgba(37,211,102,0.5)] hover:bg-[#25D366] sm:col-span-2")
+          }
+        >
+          <WhatsappIcon size={18} />
+          {t("sendWhatsapp")}
+        </button>
+        <button type="submit" onClick={() => (intent.current = "viber")} className={buttonClasses("outline", "lg", emailEnabled ? undefined : "sm:col-span-2")}>
+          <ViberIcon size={18} />
+          {t("sendViber")}
+        </button>
       </div>
 
       <div aria-live="polite">
-        {(status === "success" || status === "whatsapp" || status === "viber" || status === "sms" || status === "instagram") && (
+        {(status === "success" || status === "whatsapp" || status === "viber") && (
           <p className="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
             <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             {status === "success"
               ? t("success")
               : status === "whatsapp"
                 ? t("whatsappOpened")
-                : status === "viber"
-                  ? t("viberOpened")
-                  : status === "sms"
-                    ? t("smsOpened")
-                    : t("instagramOpened")}
+                : t("viberOpened")}
           </p>
         )}
         {status === "error" && (

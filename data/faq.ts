@@ -7,8 +7,8 @@ export const faq: FaqItem[] = [
   {
     q: { sr: "Koliko traje keramička zaštita?", en: "How long does a ceramic coating take and last?" },
     a: {
-      sr: "Proces traje 2–3 dana: prvog dana radimo pranje, dekontaminaciju i poliranje, drugog dana nanošenje keramike i kuring, a trećeg dana finalnu inspekciju. Sam premaz traje 2–5 godina uz pravilno održavanje.",
-      en: "The process takes 2–3 days: day one is washing, decontamination and polishing, day two is applying and curing the coating, and day three is the final inspection. The coating itself lasts 2–5 years with proper care.",
+      sr: "Proces traje 2–3 dana: prvog dana radimo pranje, dekontaminaciju i poliranje, drugog dana nanošenje keramike i kuring, a trećeg dana finalnu inspekciju. Sam premaz traje od 12 meseci do 5 godina, u zavisnosti od paketa i uz pravilno održavanje.",
+      en: "The process takes 2–3 days: day one is washing, decontamination and polishing, day two is applying and curing the coating, and day three is the final inspection. The coating itself lasts from 12 months to 5 years depending on the package, with proper care.",
     },
   },
   {
@@ -21,8 +21,8 @@ export const faq: FaqItem[] = [
   {
     q: { sr: "Koja je razlika između voska i keramike?", en: "What's the difference between wax and ceramic?" },
     a: {
-      sr: "Vosak je organska zaštita koja traje 3–6 meseci i daje topao sjaj, ali se lako skida. Keramika (SiO2) se hemijski vezuje za lak, mnogo je tvrđa i otpornija na hemikalije, UV zrake i ogrebotine, ima bolja hidrofobna svojstva i traje 2–5 godina.",
-      en: "Wax is an organic protection that lasts 3–6 months and gives a warm glow, but wears off easily. Ceramic (SiO2) chemically bonds to the paint, is much harder and more resistant to chemicals, UV and scratches, is far more hydrophobic and lasts 2–5 years.",
+      sr: "Vosak je organska zaštita koja traje 3–6 meseci i daje topao sjaj, ali se lako skida. Keramika (SiO2) se hemijski vezuje za lak, mnogo je tvrđa i otpornija na hemikalije, UV zrake i ogrebotine, ima bolja hidrofobna svojstva i traje od 12 meseci do 5 godina, u zavisnosti od paketa.",
+      en: "Wax is an organic protection that lasts 3–6 months and gives a warm glow, but wears off easily. Ceramic (SiO2) chemically bonds to the paint, is much harder and more resistant to chemicals, UV and scratches, is far more hydrophobic and lasts from 12 months to 5 years depending on the package.",
     },
   },
   {

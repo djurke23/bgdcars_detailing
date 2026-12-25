@@ -31,11 +31,11 @@ export function CtaBlock({ title, subtitle }: { title?: string; subtitle?: strin
               <ViberIcon size={18} />
               {tc("viber")}
             </a>
-            <a href={smsLink()} className={buttonClasses("outline", "lg")}>
+            <a href={smsLink()} className={buttonClasses("outline", "lg", "hidden sm:inline-flex")}>
               <MessageSquare aria-hidden="true" className="size-4" />
               {tc("sms")}
             </a>
-            <a href={site.social.instagramDm} target="_blank" rel="noopener noreferrer" className={buttonClasses("outline", "lg")}>
+            <a href={site.social.instagramDm} target="_blank" rel="noopener noreferrer" className={buttonClasses("outline", "lg", "hidden sm:inline-flex")}>
               <InstagramIcon size={18} />
               {tc("instagramDm")}
             </a>

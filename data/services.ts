@@ -33,7 +33,7 @@ export const services: Service[] = [
     icon: "ceramic",
     image: "/images/services/keramicka-zastita.jpg",
     featured: true,
-    priceFrom: 120,
+    priceFrom: 100,
     galleryCategory: "ceramic",
     beforeAfter: "ceramic",
     title: { sr: "Keramička zaštita", en: "Ceramic coating" },
@@ -308,7 +308,7 @@ export const services: Service[] = [
     image: "/images/services/detailing-eksterijera.jpg",
     featured: false,
     priceFrom: 10,
-    galleryCategory: "polishing",
+    galleryCategory: "exterior",
     beforeAfter: "wheels",
     title: { sr: "Detailing eksterijera", en: "Exterior detailing" },
     short: {

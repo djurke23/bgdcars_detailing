@@ -155,8 +155,8 @@ export const reels: ReelItem[] = [
 /** Brojke na početnoj strani (animirani brojači). */
 export const stats: { value: number; suffix: string; label: Localized }[] = [
   { value: 500, suffix: "+", label: { sr: "Zadovoljnih klijenata", en: "Happy clients" } },
-  // TODO: upisati tačan broj godina iskustva
-  { value: 5, suffix: "+", label: { sr: "Godina iskustva", en: "Years of experience" } },
+  // Studio je osnovan 2023. (vidi timeline u data/team.ts)
+  { value: 3, suffix: "+", label: { sr: "Godina iskustva", en: "Years of experience" } },
   { value: 2, suffix: "", label: { sr: "Stručnjaka", en: "Specialists" } },
   { value: 100, suffix: "%", label: { sr: "Garancija kvaliteta", en: "Quality guarantee" } },
 ];
