@@ -1,6 +1,6 @@
 import type { ImageAsset, Localized } from "./types";
 
-export type GalleryCategory = "polishing" | "ceramic" | "interior" | "wheels" | "headlights" | "ppf";
+export type GalleryCategory = "polishing" | "ceramic" | "interior" | "wheels" | "headlights" | "exterior" | "ppf";
 
 export const galleryCategories: { id: GalleryCategory; label: Localized }[] = [
   { id: "polishing", label: { sr: "Poliranje", en: "Polishing" } },
@@ -8,6 +8,7 @@ export const galleryCategories: { id: GalleryCategory; label: Localized }[] = [
   { id: "interior", label: { sr: "Enterijer", en: "Interior" } },
   { id: "wheels", label: { sr: "Felne i čeljusti", en: "Wheels & calipers" } },
   { id: "headlights", label: { sr: "Farovi", en: "Headlights" } },
+  { id: "exterior", label: { sr: "Eksterijer", en: "Exterior" } },
   { id: "ppf", label: { sr: "PPF", en: "PPF" } },
 ];
 
@@ -38,6 +39,10 @@ const categoryDefaults: Record<GalleryCategory, { duration: Localized; packageLa
     duration: { sr: "2–3 sata", en: "2–3 hours" },
     packageLabel: { sr: "Poliranje i zaštita farova", en: "Headlight restoration & protection" },
   },
+  exterior: {
+    duration: { sr: "1 dan", en: "1 day" },
+    packageLabel: { sr: "Detailing eksterijera", en: "Exterior detailing" },
+  },
   ppf: {
     duration: { sr: "2–5 dana", en: "2–5 days" },
     packageLabel: { sr: "PPF zaštitna folija", en: "PPF paint protection film" },
@@ -60,7 +65,7 @@ const raw: [file: string, category: GalleryCategory, w: number, h: number, alt: 
   ["g-04.jpg", "polishing", 827, 1024, { sr: "Odsjaj u crnom laku posle poliranja", en: "Mirror reflection in black paint after polishing" }],
   ["g-05.jpg", "wheels", 827, 1024, { sr: "Zaštita felni, kočionih čeljusti i laka", en: "Wheel, brake caliper and paint protection" }],
   ["g-06.jpg", "interior", 768, 1024, { sr: "Dubinski oprana GTI karirana sedišta", en: "Deep-cleaned GTI plaid sports seats" }],
-  ["g-07.jpg", "ppf", 827, 1024, { sr: "Prednji kraj Škoda Octavia vRS u studiju", en: "Škoda Octavia vRS front end in the studio" }],
+  ["g-07.jpg", "exterior", 827, 1024, { sr: "Prednji kraj Škoda Octavia vRS u studiju", en: "Škoda Octavia vRS front end in the studio" }],
   ["g-08.jpg", "ceramic", 827, 1024, { sr: "Dubok sjaj crne haube i krila", en: "Deep gloss on black bonnet and fender" }],
   ["g-09.jpg", "interior", 768, 1024, { sr: "Očišćena kontrolna tabla i menjač", en: "Detailed dashboard and gear shifter" }],
   ["g-10.jpg", "ceramic", 827, 1024, { sr: "Zadnji kraj crne Octavie vRS sa keramikom", en: "Ceramic-coated black Octavia vRS rear quarter" }],
@@ -74,9 +79,9 @@ const raw: [file: string, category: GalleryCategory, w: number, h: number, alt: 
   ["g-18.jpg", "ceramic", 768, 1024, { sr: "Cupra Formentor VZ prednja maska i keramički sjaj", en: "Cupra Formentor VZ front grille and ceramic gloss" }],
   ["g-19.jpg", "ceramic", 768, 1024, { sr: "Cupra Formentor VZ — odsjaj heksagonalnih svetala", en: "Cupra Formentor VZ — hexagonal light reflection" }],
   ["g-20.jpg", "polishing", 768, 1024, { sr: "Cupra Formentor VZ u studiju posle poliranja", en: "Cupra Formentor VZ in the studio after polishing" }],
-  ["g-21.jpg", "ppf", 768, 1024, { sr: "Cupra Formentor VZ bočni profil i zaštita laka", en: "Cupra Formentor VZ side profile and paint protection" }],
+  ["g-21.jpg", "exterior", 768, 1024, { sr: "Cupra Formentor VZ bočni profil i zaštita laka", en: "Cupra Formentor VZ side profile and paint protection" }],
   ["g-22.jpg", "polishing", 768, 1024, { sr: "Cupra Formentor VZ zadnji kraj u studiju", en: "Cupra Formentor VZ rear view in the studio" }],
-  ["g-23.jpg", "ppf", 768, 1024, { sr: "Cupra Formentor VZ i Opel Corsa OPC ispred studija", en: "Cupra Formentor VZ and Opel Corsa OPC outside the studio" }],
+  ["g-23.jpg", "exterior", 768, 1024, { sr: "Cupra Formentor VZ i Opel Corsa OPC ispred studija", en: "Cupra Formentor VZ and Opel Corsa OPC outside the studio" }],
   ["g-24.jpg", "interior", 1024, 1024, { sr: "BMW zadnja kožna sedišta posle nege kože", en: "BMW rear leather seats after leather conditioning" }],
   ["g-25.jpg", "interior", 1024, 1024, { sr: "Mat finiš crne kože sa crvenim šavom", en: "Matte black leather finish with red piping" }],
   ["g-26.jpg", "polishing", 1024, 1024, { sr: "Retrovizor i BGD Cars Detailing logo u studiju", en: "Wing mirror and BGD Cars Detailing wall sign in studio" }],
@@ -98,8 +103,8 @@ const raw: [file: string, category: GalleryCategory, w: number, h: number, alt: 
   ["g-42.jpg", "polishing", 900, 1600, { sr: "Žuti Porsche Boxster pored BGD Cars Detailing logotipa u studiju", en: "Yellow Porsche Boxster next to BGD Cars Detailing wall sign" }],
   ["g-43.jpg", "polishing", 900, 1600, { sr: "Žuti Porsche Boxster zadnji kraj pre i posle detailinga", en: "Yellow Porsche Boxster rear before and after detailing" }],
   ["g-44.jpg", "polishing", 900, 1600, { sr: "Žuti Porsche Boxster prednji kraj pre i posle detailinga", en: "Yellow Porsche Boxster front before and after detailing" }],
-  ["g-45.jpg", "ppf", 900, 1600, { sr: "Mat crni Mercedes GLE Coupe pre i posle detailinga", en: "Matte black Mercedes GLE Coupe before and after detailing" }],
-  ["g-46.jpg", "ppf", 900, 1600, { sr: "Mat crni Mercedes GLE Coupe prednja maska posle tretmana", en: "Matte black Mercedes GLE Coupe front grille after detailing" }],
+  ["g-45.jpg", "exterior", 900, 1600, { sr: "Mat crni Mercedes GLE Coupe pre i posle detailinga", en: "Matte black Mercedes GLE Coupe before and after detailing" }],
+  ["g-46.jpg", "exterior", 900, 1600, { sr: "Mat crni Mercedes GLE Coupe prednja maska posle tretmana", en: "Matte black Mercedes GLE Coupe front grille after detailing" }],
   ["g-47.jpg", "ceramic", 900, 1600, { sr: "Tamnoplavi BMW serije 3 G20 posle poliranja i zaštite", en: "Dark blue BMW 3 Series G20 after polishing and coating" }],
   ["g-48.jpg", "headlights", 688, 802, { sr: "Far posle polimerizacije — kristalno čist rezultat", en: "Headlight after vapor restoration — crystal clear finish" }],
   ["g-49.jpg", "headlights", 688, 978, { sr: "Polimerizacija farova pre i posle — odsjaj heksagonalnih lampi", en: "Headlight restoration before and after — hexagonal light reflection" }],

@@ -24,19 +24,21 @@ export function Process() {
       <SectionHeading id="process-title" eyebrow={t("eyebrow")} title={t("title")} />
       <div className="relative mt-14">
         <div aria-hidden="true" className="glow-line absolute top-[2.75rem] right-[12%] left-[12%] hidden h-px opacity-40 lg:block" />
-        <ol className="relative grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
         {steps.map(({ key, Icon }, i) => (
-          <Reveal as="li" key={key} delay={i * 0.1} className="relative rounded-3xl border border-line bg-ink p-7">
-            <div className="flex items-center justify-between">
-              <span className="relative grid size-14 place-items-center rounded-full border border-accent/40 bg-ink text-accent-text">
+          <Reveal as="li" key={key} delay={i * 0.1} className="relative flex gap-4 rounded-3xl border border-line bg-ink p-5 md:block md:p-7">
+            <div className="flex items-start justify-between md:items-center">
+              <span className="relative grid size-11 shrink-0 place-items-center rounded-full border border-accent/40 md:size-14 bg-ink text-accent-text">
                 <Icon aria-hidden="true" className="size-6" />
               </span>
-              <span aria-hidden="true" className="font-display text-6xl leading-none text-white/[0.07]">
+              <span aria-hidden="true" className="font-display hidden text-6xl leading-none md:block text-white/[0.07]">
                 0{i + 1}
               </span>
             </div>
-            <h3 className="mt-6 text-3xl">{t(`${key}Title`)}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-400">{t(`${key}Text`)}</p>
+            <div>
+              <h3 className="text-2xl md:mt-6 md:text-3xl">{t(`${key}Title`)}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-400 md:mt-3">{t(`${key}Text`)}</p>
+            </div>
           </Reveal>
         ))}
         </ol>

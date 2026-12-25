@@ -20,7 +20,7 @@
     },
     "gallery": {
       "title": "Gallery",
-      "description": "See our work: polishing, ceramic coatings, interiors, headlights and PPF — results from the BGD Cars Detailing studio."
+      "description": "See our work: polishing, ceramic coatings, interiors, wheels and headlights — results from the BGD Cars Detailing studio."
     },
     "club": {
       "title": "BGD Cars Car Club",
@@ -99,7 +99,7 @@
       "title": "Premium Detailing in Belgrade",
       "subtitle": "Bring your car to perfection. Professional detailing, ceramic coating and paint polishing for those who demand the best.",
       "badge1": "500+ happy clients",
-      "badge2": "Certified protection",
+      "badge2": "Paint thickness checks",
       "badge3": "Transparent pricing",
       "imageAlt": "Glossy black car in the BGD Cars Detailing studio",
       "scroll": "Scroll down"
@@ -314,7 +314,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Book an appointment",
-    "subtitle": "Fill in the form and send your request via WhatsApp, Viber, SMS or Instagram — we'll get back to you as soon as possible.",
+    "subtitle": "Fill in the form and send your request — we'll get back to you as soon as possible.",
     "phone": "Phone",
     "sms": "Text (SMS)",
     "viber": "Viber",
@@ -340,17 +340,13 @@
       "note": "Notes",
       "notePlaceholder": "Vehicle condition, special requests, questions…",
       "optional": "optional",
-      "sendWhatsapp": "Send via WhatsApp",
-      "sendViber": "Send via Viber",
-      "sendSms": "Send SMS message",
-      "sendInstagram": "Send via Instagram",
-      "sendEmail": "Send by email",
+      "sendWhatsapp": "Send on WhatsApp",
+      "sendViber": "Send on Viber",
+      "sendEmail": "Send request",
       "sending": "Sending…",
       "success": "Thank you! Your request has been sent — we'll be in touch soon.",
       "whatsappOpened": "WhatsApp has opened with your message filled in — just tap Send.",
       "viberOpened": "Your booking message has been copied and Viber opened — just paste and send.",
-      "smsOpened": "Your messaging app has opened with your booking details — just tap Send.",
-      "instagramOpened": "Your booking message has been copied and Instagram opened — just paste in DM and send.",
       "error": "Sending failed. Please try again or give us a call.",
       "prefilled": "Your calculator selection has been added to the form.",
       "errors": {
@@ -373,7 +369,8 @@
         "services": "Services",
         "date": "Preferred date",
         "note": "Notes"
-      }
+      },
+      "photoHint": "For a more accurate quote, also send us 2–3 photos of your car on <wa>WhatsApp</wa> or <viber>Viber</viber>."
     }
   },
   "notFound": {

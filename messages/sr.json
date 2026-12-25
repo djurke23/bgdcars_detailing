@@ -20,7 +20,7 @@
     },
     "gallery": {
       "title": "Galerija radova",
-      "description": "Pogledajte naše radove: poliranje, keramička zaštita, enterijer, farovi i PPF folija — rezultati iz BGD Cars Detailing studija."
+      "description": "Pogledajte naše radove: poliranje, keramička zaštita, enterijer, felne i farovi — rezultati iz BGD Cars Detailing studija."
     },
     "club": {
       "title": "BGD Cars Auto Klub",
@@ -99,7 +99,7 @@
       "title": "Premium Detailing u Beogradu",
       "subtitle": "Dovedite svoj automobil do savršenstva. Profesionalni detailing, keramička zaštita i poliranje za one koji traže najbolje.",
       "badge1": "500+ zadovoljnih klijenata",
-      "badge2": "Sertifikovana zaštita",
+      "badge2": "Merenje debljine laka",
       "badge3": "Transparentne cene",
       "imageAlt": "Sjajan crni automobil u BGD Cars Detailing studiju",
       "scroll": "Skroluj dalje"
@@ -314,7 +314,7 @@
   "contact": {
     "eyebrow": "Kontakt",
     "title": "Zakažite termin",
-    "subtitle": "Popunite formu i pošaljite upit preko WhatsApp-a, Viber-a, SMS poruke ili Instagram-a — javljamo se u najkraćem roku.",
+    "subtitle": "Popunite formu i pošaljite upit — javljamo se u najkraćem roku.",
     "phone": "Telefon",
     "sms": "Poruka (SMS)",
     "viber": "Viber",
@@ -340,17 +340,13 @@
       "note": "Napomena",
       "notePlaceholder": "Stanje vozila, posebne želje, pitanja…",
       "optional": "opciono",
-      "sendWhatsapp": "Pošalji preko WhatsApp-a",
-      "sendViber": "Pošalji preko Viber-a",
-      "sendSms": "Pošalji SMS poruku",
-      "sendInstagram": "Pošalji na Instagram",
-      "sendEmail": "Pošalji na email",
+      "sendWhatsapp": "Pošalji na WhatsApp",
+      "sendViber": "Pošalji na Viber",
+      "sendEmail": "Pošalji upit",
       "sending": "Slanje…",
       "success": "Hvala! Upit je poslat — javićemo vam se uskoro.",
       "whatsappOpened": "Otvoren je WhatsApp sa popunjenom porukom — samo pritisnite Pošalji.",
       "viberOpened": "Poruka za zakazivanje je kopirana i otvoren je Viber — samo nalepite (Paste) i pošaljite.",
-      "smsOpened": "Otvorena je aplikacija za poruke sa popunjenim podacima — samo pritisnite Pošalji.",
-      "instagramOpened": "Poruka za zakazivanje je kopirana i otvoren je Instagram — samo nalepite (Paste) u DM i pošaljite.",
       "error": "Slanje nije uspelo. Pokušajte ponovo ili nas pozovite.",
       "prefilled": "Izbor iz kalkulatora je prenet u formu.",
       "errors": {
@@ -373,7 +369,8 @@
         "services": "Usluge",
         "date": "Željeni datum",
         "note": "Napomena"
-      }
+      },
+      "photoHint": "Za tačniju procenu pošaljite nam i 2–3 slike auta na <wa>WhatsApp</wa> ili <viber>Viber</viber>."
     }
   },
   "notFound": {
